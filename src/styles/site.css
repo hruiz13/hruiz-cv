@@ -1,0 +1,41 @@
+:root {
+  --ink: #191916;
+  --muted: #504f49;
+  --paper: #faf9f4;
+  --orange: #ff622e;
+  --line: #d8d6ce;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-padding-top: 1rem;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+}
+:focus-visible {outline:3px solid #1665cb;outline-offset:4px}
+::selection {background:#ffe3a1;color:var(--ink)}
+.wrap {width:min(88%,1160px);margin-inline:auto}
+.block-section {padding-block:clamp(3rem,6vw,5rem)}
+.columns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+h1,h2,h3 {line-height:1.06;letter-spacing:-.055em;font-weight:750;overflow-wrap:anywhere}
+h1 {font-size:clamp(2.8rem,7vw,6rem);margin-top:1rem}
+h2 {font-size:clamp(2.2rem,4vw,3.6rem);margin:1rem 0 1.6rem}
+h3 {font-size:1.5rem;letter-spacing:-.04em}
+.lead {font-size:clamp(1.08rem,1.5vw,1.32rem);line-height:1.55;max-width:68ch;color:var(--muted)}
+.kicker {display:flex;gap:.75rem;align-items:center;font:700 .82rem/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.kicker::before {content:"";width:2rem;height:3px;background:var(--orange)}
+.primary,.textlink {font-weight:600;display:inline-flex;align-items:center;gap:1rem;min-height:44px}
+.primary {background:var(--ink);color:white;border-radius:99px;padding:.9rem 1.4rem}
+.primary:hover {background:#993510;color:white}
+.textlink {text-decoration:underline;text-underline-offset:.32em}
+a:hover,.textlink:hover {color:#a6370a}
+@media(max-width:800px){
+  .columns {grid-template-columns:1fr}
+  .wrap {width:90%}
+  .primary {padding:.8rem 1rem;gap:.5rem}
+}
+.knowledge-card,.hobby-card {border-top:1px solid var(--line);padding-top:1.5rem}
+.knowledge-card p,.hobby-card p,.knowledge-tools p {margin-top:.8rem}
+.knowledge-tools {margin-top:2rem;padding:2rem;background:var(--ink);color:white;border-radius:1rem}
+.knowledge-tools ul {display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;color:#ffb499}
+section:has(> .columns > .knowledge-card),section:has(> .columns > .hobby-card) {margin-top:4rem}

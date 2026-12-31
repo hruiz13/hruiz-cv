@@ -1,5 +1,6 @@
 ---
 import '../styles/tailwind.css';
+import '../styles/site.css';
 
 export interface Props {
 	title: string;
@@ -13,7 +14,7 @@ const { title } = Astro.props;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL.replace(/\/?$/, "/") + "favicon.svg"} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
@@ -21,14 +22,15 @@ const { title } = Astro.props;
 		<slot />
 		<script>
 			const getLanguage = () => {
-				const saved = localStorage.getItem('preferred-language');
-				return saved === 'es' ? 'es' : 'en';
+				let saved;
+				try { saved = localStorage.getItem('preferred-language'); } catch {}
+				return saved ?? (navigator.language.startsWith('es') ? 'es' : 'en');
 			};
 
 			const applyLanguage = (language) => {
 				document.documentElement.lang = language;
 				document.documentElement.dataset.lang = language;
-				localStorage.setItem('preferred-language', language);
+				try { localStorage.setItem('preferred-language', language); } catch {}
 
 				document.querySelectorAll('[data-i18n]').forEach((element) => {
 					const text = element.dataset[language];
@@ -57,45 +59,3 @@ const { title } = Astro.props;
 		</script>
 	</body>
 </html>
-<style is:global>
-	:root {
-		--maple: #d62828;
-		--maple-dark: #8f1d21;
-		--ice: #d8f3ff;
-		--snow: #fbfbf7;
-		--forest: #193b35;
-		--night: #071316;
-		--slate: #0f2328;
-		--accent: 214, 40, 40;
-		--accent-gradient: linear-gradient(135deg, var(--maple), #ffb703 42%, var(--ice) 86%);
-	}
-	* {
-		box-sizing: border-box;
-	}
-	html {
-		font-family:
-			Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-			sans-serif;
-		background:
-			radial-gradient(circle at 20% 0%, rgba(216, 243, 255, 0.2), transparent 28rem),
-			radial-gradient(circle at 80% 8%, rgba(214, 40, 40, 0.18), transparent 24rem),
-			linear-gradient(180deg, #071316 0%, #0f2328 42%, #f5f2ea 42%, #fbfbf7 100%);
-		color: var(--snow);
-		scroll-behavior: smooth;
-	}
-	body {
-		margin: 0;
-		min-width: 320px;
-		overflow-x: hidden;
-	}
-	a {
-		color: inherit;
-	}
-	code {
-		font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
-			Bitstream Vera Sans Mono, Courier New, monospace;
-	}
-	::selection {
-		background: rgba(214, 40, 40, 0.35);
-	}
-</style>

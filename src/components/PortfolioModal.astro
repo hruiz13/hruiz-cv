@@ -30,14 +30,14 @@ const modalId = `portfolio-modal-${project.id}`;
       </div>
 
       <div class="portfolio-modal__section">
-        <h4 data-i18n data-en="Technologies" data-es="Tecnologias">Technologies</h4>
+        <h4 data-i18n data-en="Technologies" data-es="Tecnologías">Technologies</h4>
         <ul class="portfolio-modal__tags">
           {project.details.technologies.map((item) => <li>{item}</li>)}
         </ul>
       </div>
 
       <div class="portfolio-modal__section">
-        <h4 data-i18n data-en="More information" data-es="Mas informacion">More information</h4>
+        <h4 data-i18n data-en="More information" data-es="Más información">More information</h4>
         <ul class="portfolio-modal__bullets">
           {project.bulletsEn.map((item, index) => (
             <li data-i18n data-en={item} data-es={project.bulletsEs[index] ?? item}>{item}</li>
@@ -47,7 +47,7 @@ const modalId = `portfolio-modal-${project.id}`;
 
       {project.detailGallery.length > 0 && (
         <div class="portfolio-modal__section">
-          <h4 data-i18n data-en="Gallery" data-es="Galeria">Gallery</h4>
+          <h4 data-i18n data-en="Gallery" data-es="Galería">Gallery</h4>
           <div class="portfolio-modal__gallery">
             {project.detailGallery.map((image) => (
               <img src={image} alt={`${project.title} captura`} loading="lazy" />
@@ -62,7 +62,7 @@ const modalId = `portfolio-modal-${project.id}`;
           <div class="portfolio-modal__links">
             {project.details.liveUrl && (
               <a href={project.details.liveUrl} target="_blank" rel="noopener noreferrer">
-                <span data-i18n data-en={project.details.liveLabel === 'Ver demo' ? 'View demo' : 'View project'} data-es={project.details.liveLabel ?? 'Ver proyecto'}>{project.details.liveLabel === 'Ver demo' ? 'View demo' : 'View project'}</span>
+                <span data-i18n data-en={project.details.liveLabel?.startsWith('GitHub') ? project.details.liveLabel : project.details.liveLabel === 'Ver demo' ? 'View demo' : 'View project'} data-es={project.details.liveLabel ?? 'Ver proyecto'}>{project.details.liveLabel?.startsWith('GitHub') ? project.details.liveLabel : project.details.liveLabel === 'Ver demo' ? 'View demo' : 'View project'}</span>
               </a>
             )}
             {project.details.videoUrl && (
@@ -79,7 +79,7 @@ const modalId = `portfolio-modal-${project.id}`;
           <h4>Demo</h4>
           <div class="portfolio-modal__video">
             <iframe
-              src={project.details.videoUrl}
+              data-src={project.details.videoUrl}
               title={`${project.title} video`}
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -94,6 +94,8 @@ const modalId = `portfolio-modal-${project.id}`;
 
 <style>
   .portfolio-modal {
+    margin:auto;
+    overflow-wrap:anywhere;
     width: min(960px, calc(100vw - 2rem));
     max-height: calc(100vh - 2rem);
     padding: 0;
@@ -236,6 +238,8 @@ const modalId = `portfolio-modal-${project.id}`;
 
   @media (max-width: 720px) {
     .portfolio-modal {
+    margin:auto;
+    overflow-wrap:anywhere;
       width: calc(100vw - 1rem);
       max-height: calc(100vh - 1rem);
     }

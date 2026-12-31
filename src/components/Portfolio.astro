@@ -13,29 +13,22 @@ const resolveImage = (image: string | ImageMetadata) =>
   typeof image === 'string' ? withBase(image) : image.src;
 
 const portfolioCopy: Record<string, { en: string; es: string }> = {
-  'alfred-app': {
-    en: 'Alfred mobile application.',
-    es: 'Aplicacion de Alfred',
-  },
-  'alfred-web': {
-    en: 'Official Alfred website.',
-    es: 'Pagina oficil de alfred',
-  },
-  'jumbo-vtex': {
-    en: 'Full rebuild of the website with VTEX IO technology.',
-    es: 'Reconstruccion de la pagina totalmente con tecnologia VTEX-IO',
-  },
+  residuos: { en: 'Waste collection requests and administration.', es: 'Gestión de solicitudes de recolección de residuos.' },
+  'alfred-app': { en: 'Mobile app built with Flutter.', es: 'Aplicación móvil desarrollada con Flutter.' },
+  'alfred-web': { en: 'Corporate website built with React.', es: 'Sitio corporativo desarrollado con React.' },
+  'jumbo-vtex': { en: 'Store migration to VTEX IO and custom checkout.', es: 'Migración de la tienda a VTEX IO y personalización del proceso de pago.' },
+  'peso-balance': { en: 'Aircraft weight and balance calculator.', es: 'Calculadora de peso y balance de aeronaves.' },
   'hotel-management': {
     en: 'Application for hotel administration.',
-    es: 'Aplicacion para administrar un hotel',
+    es: 'Aplicación para administrar un hotel',
   },
   'country-app': {
     en: 'Country activities application.',
-    es: 'Aplicacion de actividades en paises',
+    es: 'Aplicación de actividades en países',
   },
   'batalla-naval': {
     en: 'Online two-player game.',
-    es: 'Juego en linea para 2',
+    es: 'Juego en línea para 2',
   },
   'calendar-app': {
     en: 'Calendar application.',
@@ -47,40 +40,38 @@ const portfolioCopy: Record<string, { en: string; es: string }> = {
   },
   'weather-app': {
     en: 'Weather application.',
-    es: 'Aplicacion del tiempo.',
+    es: 'Aplicación del tiempo.',
   },
   'country-react-native': {
     en: 'Mobile version of the country activities app.',
-    es: 'Aplicacion de actividades en paises',
+    es: 'Aplicación de actividades en países',
   },
   'aerolinea-virtual': {
     en: 'Website for a virtual airline.',
-    es: 'Pagina web de una aerolinea virtual.',
+    es: 'Página web de una aerolínea virtual.',
   },
   'administracion-produccion': {
     en: 'Business production administration website.',
-    es: 'Pagina web de administracion para empresa.',
+    es: 'Página web de administración para empresa.',
   },
 };
 
 const portfolioDetailsCopy: Record<string, { summaryEn: string; bulletsEn: string[] }> = {
+  residuos: {
+    summaryEn: 'Waste management application with a public website and an administrative dashboard.',
+    bulletsEn: ['Hexagonal architecture separates business rules from the interface.', 'Dedicated modules for authentication and collection requests.'],
+  },
   'alfred-app': {
-    summaryEn:
-      'Alfred mobile app listed in this portfolio. This repository keeps a concise project profile based on the current portfolio content.',
-    bulletsEn: [
-      'Mobile-first project experience.',
-      'Part of the current professional portfolio.',
-      'The project profile can be expanded later with more functional context or screenshots.',
-    ],
+    summaryEn: 'Alfred’s mobile app built with Flutter.',
+    bulletsEn: ['Mobile interface written in Dart with Flutter widgets.'],
   },
   'alfred-web': {
-    summaryEn:
-      'Official Alfred website included in the current portfolio, presented here with a concise and clear project profile.',
-    bulletsEn: [
-      'Corporate web project listed in the portfolio.',
-      'Built with a React-based frontend stack.',
-      'Can be enriched later with impact, responsibilities, and links.',
-    ],
+    summaryEn: 'Corporate website for Alfred.',
+    bulletsEn: ['Material UI components and Redux state management.'],
+  },
+  'peso-balance': {
+    summaryEn: 'Aircraft weight and balance calculator for a flight school.',
+    bulletsEn: ['Choose aircraft, fuel, weights and destination.', 'Retrieve destinations and tables from the database.', 'Calculate balance and check flight eligibility.', 'Export a printable dispatch report.'],
   },
   'jumbo-vtex': {
     summaryEn:
@@ -141,7 +132,7 @@ const portfolioDetailsCopy: Record<string, { summaryEn: string; bulletsEn: strin
   },
   'weather-app': {
     summaryEn:
-      'Weather app for searching forecasts by city, with detail views and temperature conversion.',
+      'Weather app for searching forecasts by city, with detail views and temperature conversión.',
     bulletsEn: [
       'City-based search.',
       'Detailed result view.',
@@ -178,61 +169,32 @@ const portfolioDetailsCopy: Record<string, { summaryEn: string; bulletsEn: strin
   },
 };
 
-const projects = portfolioProjects.map((project) => ({
+const { featured = false } = Astro.props;
+const picks = ['retgas', 'kamplix', 'jumbo-vtex'];
+const selected = featured ? picks.map(id => portfolioProjects.find(p => p.id === id)!) : portfolioProjects;
+const projects = selected.map((project) => ({
   ...project,
   imageSrc: resolveImage(project.image),
-  descriptionEn: portfolioCopy[project.id]?.en ?? project.description,
+  descriptionEn: project.english?.description ?? portfolioCopy[project.id]?.en ?? project.description,
   descriptionEs: portfolioCopy[project.id]?.es ?? project.description,
-  summaryEn: portfolioDetailsCopy[project.id]?.summaryEn ?? project.details.summary,
+  summaryEn: project.english?.summary ?? portfolioDetailsCopy[project.id]?.summaryEn ?? project.details.summary,
   summaryEs: project.details.summary,
-  bulletsEn: portfolioDetailsCopy[project.id]?.bulletsEn ?? project.details.bullets,
+  bulletsEn: project.english?.bullets ?? portfolioDetailsCopy[project.id]?.bulletsEn ?? project.details.bullets,
   bulletsEs: project.details.bullets,
   detailGallery: (project.details.gallery ?? []).map(withBase)
 }));
 ---
-<section id="portfolio" class="portfolio-section">
-    <div class="portfolio">
-        <p class="section-kicker" data-i18n data-en="Recent work" data-es="Trabajo reciente">Recent work</p>
-        <h2>Portfolio</h2>
-        <div class="portfolio-grid">
-          {
-            projects.map((project)=>
-              <PortfolioCard 
-                project={project}
-              />
-            )
-          }
-          </div>
+<section id="portfolio">
+  <div class="wrap block-section">
+    <p class="kicker" data-i18n data-en="Portfolio" data-es="Portafolio">Portfolio</p>
+    <h2 data-i18n data-en={featured ? 'Selected work' : 'Project archive'} data-es={featured ? 'Proyectos destacados' : 'Archivo de proyectos'}>{featured ? 'Selected work' : 'Project archive'}</h2>
+    <div class="columns">
+      {projects.map(project => <PortfolioCard project={project} />)}
     </div>
+    {featured && <a class="textlink" href={import.meta.env.BASE_URL.replace(/\/?$/, '/')+'projects/'} data-i18n data-en="All projects →" data-es="Todos los proyectos →">All projects →</a>}
+  </div>
 </section>
 <style>
-    .portfolio-section {
-      background: #102126;
-      color: var(--snow);
-      padding: 5.5rem 1.25rem;
-    }
-    .portfolio {
-      margin: auto;
-      width: 100%;
-		  max-width: 1024px;
-	  }
-    .section-kicker {
-      color: #ffb703;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.18em;
-      margin: 0 0 0.65rem;
-      text-transform: uppercase;
-    }
-    h2 {
-      color: var(--snow);
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 900;
-      margin: 0 0 2rem;
-    }
-    .portfolio-grid {
-      display: grid;
-      gap: 1.1rem;
-      grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
-    }
+  section {background:#efeee7;border-block:1px solid var(--line)}
+  a {margin-top:1.6rem}
 </style>

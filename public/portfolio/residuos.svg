@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+ <rect width="600" height="350" fill="#163e32"/>
+ <g transform="translate(300 175)" fill="none" stroke="#37604b">
+  <circle r="134"/><circle r="158"/><circle r="182"/><circle r="206"/><circle r="230"/>
+ </g>
+ <g fill="#cbf78c">
+  <path id="leaf" d="M297 169Q180 169 194 69Q298 65 297 169"/>
+  <use href="#leaf" transform="rotate(90 300 175)"/>
+  <use href="#leaf" transform="rotate(180 300 175)"/>
+  <use href="#leaf" transform="rotate(270 300 175)"/>
+ </g>
+</svg>
